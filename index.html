@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stef Coffee Bliss</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =================================
+     HEADER AND NAVIGATION
+================================= -->
+
+<header>
+
+    <div class="logo">
+        ☕ Stef Coffee Bliss
+    </div>
+
+    <nav>
+
+        <button data-page="home">
+            Home
+        </button>
+
+        <button data-page="menu">
+            Menu
+        </button>
+
+        <button data-page="cart">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <button data-page="about">
+            About
+        </button>
+
+        <button data-page="login">
+            Login
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- =================================
+     LOGIN PAGE - FIRST PAGE
+================================= -->
+
+<section id="login" class="page">
+
+    <div class="login-box">
+
+        <h1>☕ Welcome to Stef Coffee Bliss!</h1>
+
+        <p>Login to continue to our Coffee Shop.</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your Password"
+                required
+            >
+
+            <button type="submit" class="main-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     HOME PAGE
+================================= -->
+
+<section id="home" class="page">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>Welcome to Stef Coffee Bliss!</h1>
+
+            <h2>Fresh Coffee, Happy Moments.</h2>
+
+            <p>
+                Enjoy delicious coffee, refreshing frappes,
+                and sweet treats made especially for you.
+            </p>
+
+            <button class="main-btn" data-page="menu">
+                Explore Our Menu ☕
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="welcome">
+
+        <h2>Why Choose Stef Coffee Bliss?</h2>
+
+        <p>
+            Enjoy freshly prepared drinks, delicious flavors,
+            and wonderful coffee moments.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     MENU PAGE
+================================= -->
+
+<section id="menu" class="page">
+
+    <h1 class="section-title">
+        ☕ Our Coffee Menu
+    </h1>
+
+    <p style="text-align:center; margin-bottom:20px;">
+        Choose your favorite coffee and desserts!
+    </p>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search your favorite menu..."
+    >
+
+    <div id="menuContainer" class="menu-container">
+
+        <!-- JavaScript displays 20 menu products here -->
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SHOPPING CART PAGE
+================================= -->
+
+<section id="cart" class="page">
+
+    <h1 class="section-title">
+        🛒 My Shopping Cart
+    </h1>
+
+    <div id="cartItems">
+
+        <!-- Cart products appear here -->
+
+    </div>
+
+    <div class="total-box">
+
+        <h2>
+            Total: ₱<span id="totalPrice">0</span>
+        </h2>
+
+        <button
+            type="button"
+            class="main-btn"
+            id="checkoutBtn"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     ABOUT PAGE
+================================= -->
+
+<section id="about" class="page">
+
+    <div class="about-box">
+
+        <h1>About Stef Coffee Bliss ☕</h1>
+
+        <p>
+            Welcome to Stef Coffee Bliss!
+            We are passionate about serving delicious coffee,
+            refreshing frappes, and tasty desserts.
+        </p>
+
+        <p>
+            Our goal is to give every customer a wonderful
+            coffee experience.
+        </p>
+
+        <h2>Our Mission</h2>
+
+        <p>
+            To serve quality drinks and desserts while making
+            every coffee moment special.
+        </p>
+
+        <h2>Our Vision</h2>
+
+        <p>
+            To become a welcoming coffee shop where everyone
+            can enjoy fresh coffee and happy moments.
+        </p>
+
+        <h2>Contact Us</h2>
+
+        <p>Email: stefcoffeebliss@gmail.com</p>
+
+        <p>Location: Philippines</p>
+
+        <p>Fresh Coffee, Happy Moments!</p>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =================================
+     CHECKOUT MODAL
+================================= -->
+
+<div id="checkoutModal" class="modal">
+
+    <div class="modal-box">
+
+        <button
+            type="button"
+            class="close"
+            id="closeCheckout"
+        >
+            &times;
+        </button>
+
+        <h1>☕ Checkout</h1>
+
+        <h3>Order Summary</h3>
+
+        <div id="orderSummary">
+
+            <!-- Order details appear here -->
+
+        </div>
+
+        <h2>
+            Total: ₱<span id="checkoutTotal">0</span>
+        </h2>
+
+        <form id="checkoutForm">
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Customer Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="customerAddress"
+                placeholder="Delivery Address"
+                required
+            >
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Phone Number"
+                required
+            >
+
+            <select id="paymentMethod" required>
+
+                <option value="Cash on Delivery">
+                    Cash on Delivery
+                </option>
+
+            </select>
+
+            <button type="submit" class="main-btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <h3>☕ Stef Coffee Bliss</h3>
+
+    <p>Fresh Coffee, Happy Moments.</p>
+
+    <p>
+        © 2026 Stef Coffee Bliss.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
